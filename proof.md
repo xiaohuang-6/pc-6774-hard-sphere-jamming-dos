@@ -70,16 +70,16 @@ Key repairs implemented relative to `solve.cpp`:
 
 ### 4.1 Matched-Seed Production (`data/fixed_results_{0..3}.json.gz`, `512` Replicas)
 
-All `512/512` replicas converge (`0` non-converged search steps) and pass exact first-order collective rigidity:
+All `512/512` replicas converge (`0` non-converged search steps) and their rigid backbones pass exact first-order collective rigidity (`294/512` strictly rattler-free, $N_{\mathrm{nr}} = N$):
 
-| Shard | $N$ | Jammed | Rattler-free | Isostatic ($N_{\mathrm{sss}}=1$) | Hyperstatic ($N_{\mathrm{sss}}>1$) | Ordered (`fx7>=0.25` or `Q6>=0.30`) | Median $\varphi_j$ | Amorph. med. $\varphi_j$ | Median $Z_{\mathrm{nr}}$ (Maxwell $6-4/N_{\mathrm{nr}}$) | Median $Q_6$ |
+| Shard | $N$ | Backbone jammed | Rattler-free | Isostatic ($N_{\mathrm{sss}}=1$) | Hyperstatic ($N_{\mathrm{sss}}>1$) | Ordered (`fx7>=0.25` or `Q6>=0.30`) | Median $\varphi_j$ | Amorph. med. $\varphi_j$ | Median $Z_{\mathrm{nr}}$ (Maxwell $6-4/N_{\mathrm{nr}}$) | Median $Q_6$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | 24 | 128/128 | 94 | 76 | 52 | 39 | 0.632824 | 0.629212 | 5.8333 (5.8333) | 0.2422 |
 | 1 | 32 | 128/128 | 71 | 114 | 14 | 32 | 0.629470 | 0.628201 | 5.8750 (5.8750) | 0.2137 |
 | 2 | 40 | 128/128 | 70 | 121 | 7 | 15 | 0.622240 | 0.621357 | 5.9000 (5.9000) | 0.1453 |
 | 3 | 48 | 128/128 | 59 | 110 | 18 | 10 | 0.622248 | 0.621965 | 5.9149 (5.9149 for 47) | 0.1395 |
 
-Note that `README.md` in the archived problem notes "Candidates with rattlers do not qualify" while `problem.json` says "This excludes freely moving rattlers"; both total collectively jammed counts and strict rattler-free counts ($N_{\mathrm{nr}} = N$) are therefore reported throughout.
+Note that `PC-006774` excludes freely moving rattlers ("This excludes freely moving rattlers"; the archived problem `README.md` likewise states "Candidates with rattlers do not qualify"). Accordingly, strict rattler-free counts ($N_{\mathrm{nr}} = N$) are reported as the **primary** lower bounds on the count requested by `PC-006774`, while rigid-backbone collectively jammed totals including packings with rattlers ($N_{\mathrm{nr}} < N$) are retained as secondary figures.
 
 ### 4.2 Jamming Scaling Probes ($\Delta\varphi \in \{10^{-6}, 10^{-5}, 10^{-4}, 10^{-3}\}$)
 
@@ -97,28 +97,30 @@ The elevated SD at $N=48$ reflects contact rearrangements between $\Delta\varphi
 ### 4.3 Step-Size and Tolerance Sensitivity (`16` Matched Seeds, $N = 24, 48$)
 
 Comparing `(inc=0.008, gtol=1e-12)`, `(inc=0.004, gtol=1e-13)`, and `(inc=0.002, gtol=1e-14)`:
-- **$N=24$:** `16/16` jammed at all three settings; median $|\Delta\varphi|$ is `0.000000` for both `0.008 vs 0.004` and `0.002 vs 0.004`, with `13/16` landing in the exact same basin ($|\Delta\varphi|<10^{-4}$). Individual rare chaotic bifurcations shift $\varphi_j$ by up to `0.035370` (crystalline vs amorphous branch).
-- **$N=48$:** `16/16` jammed at all three settings; median $|\Delta\varphi|$ shrinks from `0.002694` (`0.008 vs 0.004`, mean signed `+0.006427`, `4/16` same basin) to `0.000488` (`0.002 vs 0.004`, mean signed `+0.000072`, `7/16` same basin). Thus individual trajectories are chaotic with respect to step size, while ensemble distributions remain well-converged.
+- **$N=24$:** `16/16` rigid backbones jammed at all three settings (`12, 12, 12` rattler-free); median $|\Delta\varphi|$ is `0.000000` for both `0.008 vs 0.004` and `0.002 vs 0.004`, with `13/16` landing in the exact same basin ($|\Delta\varphi|<10^{-4}$). Individual rare chaotic bifurcations shift $\varphi_j$ by up to `0.035370` (crystalline vs amorphous branch).
+- **$N=48$:** `16/16` rigid backbones jammed at all three settings (`6` coarse, `8` fine rattler-free); median $|\Delta\varphi|$ shrinks from `0.002694` (`0.008 vs 0.004`, mean signed `+0.006427`, `4/16` same basin) to `0.000488` (`0.002 vs 0.004`, mean signed `+0.000072`, `7/16` same basin). Thus individual trajectories are chaotic with respect to step size, while ensemble distributions remain well-converged.
 
 ---
 
 ## 5. Canonical Deduplication, Crystallization, and Basin-Volume Heterogeneity
 
-Combining matched-seed primary runs with disjoint deep-sampling runs (`2,304` total packings, **all `2,304/2,304` converged and first-order collectively jammed**) gives canonical sorted minimum-image distance fingerprints (invariant under relabeling, periodic translations, and octahedral cube symmetries $O_h$; note rare homometric packings cannot be excluded by distance lists alone, so counts remain lower bounds on distinct states).
+Combining matched-seed primary runs with disjoint deep-sampling runs (`2,304` total packings, **all `2,304/2,304` converged with first-order collectively jammed rigid backbones; `1,451/2,304` strictly rattler-free**) gives canonical sorted minimum-image distance fingerprints (invariant under relabeling, periodic translations, and octahedral cube symmetries $O_h$; note rare homometric packings cannot be excluded by distance lists alone, so counts remain lower bounds on distinct states). Because `PC-006774` excludes freely moving rattlers, the **primary headline columns** report strictly rattler-free distinct counts ($N_{\mathrm{nr}} = N$, all four invariant across `dist_tol = 1e-4..5e-3`); columns including packings with rattlers ($N_{\mathrm{nr}} < N$) are secondary figures.
 
-| $N$ | Total | Unique (`1e-3`) | $\frac{1}{N}\ln\Omega_N^{\mathrm{found}}$ (LB) | Rattler-free unq. | Isostatic unq. | Amorph. unq. | Ordered unq. | Singletons | Repeated | Max hits | `dist_tol` (`1e-4`..`5e-3`) |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 24 | 1024 | 662 | 0.2706 | 406 | 609 | 605 | 57 | 620 | 42 | 188 (18.36%) | `668, 663, 662, 662, 657` |
-| 32 | 512 | 484 | 0.1932 | 271 | 457 | 386 | 98 | 477 | 7 | 10 (1.95%) | `490, 487, 484, 483, 481` |
-| 40 | 384 | 382 | 0.1486 | 212 | 364 | 340 | 42 | 380 | 2 | 2 (0.52%) | `382, 382, 382, 382, 382` |
-| 48 | 384 | 363 | 0.1228 | 163 | 328 | 357 | 6 | 359 | 4 | 14 (3.65%) | `363, 363, 363, 363, 363` |
+| $N$ | Total runs (rattler-free) | **Rattler-free unq.** (`1e-3`) | **Rattler-free $\frac{1}{N}\ln\Omega_N^{\mathrm{found}}$** (4 dp) | Unq. incl. rattlers (`1e-3`) | Incl. rattlers $\frac{1}{N}\ln\Omega$ | Isostatic unq.* | Amorph. unq.* | Ordered unq.* | Singletons* | Repeated* | Max hits* | `dist_tol`* (`1e-4`..`5e-3`) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 24 | 1024 (760) | **406** | **0.2503** | 662 | 0.2706 | 609 | 605 | 57 | 620 | 42 | 188 (18.36%) | `668, 663, 662, 662, 657` |
+| 32 | 512 (293) | **271** | **0.1751** | 484 | 0.1932 | 457 | 386 | 98 | 477 | 7 | 10 (1.95%) | `490, 487, 484, 483, 481` |
+| 40 | 384 (214) | **212** | **0.1339** | 382 | 0.1486 | 364 | 340 | 42 | 380 | 2 | 2 (0.52%) | `382, 382, 382, 382, 382` |
+| 48 | 384 (184) | **163** | **0.1061** | 363 | 0.1228 | 328 | 357 | 6 | 359 | 4 | 14 (3.65%) | `363, 363, 363, 363, 363` |
+
+*Secondary breakdown columns marked with `*` include packings with rattlers (rigid backbone jammed). Exact 6-digit rattler-free values of $\frac{1}{N}\ln\Omega_N^{\mathrm{found}}$ are `0.250265`, `0.175066`, `0.133915`, and `0.106120` for $N = 24, 32, 40, 48$, and all four rattler-free distinct counts (`406, 271, 212, 163`) are invariant across `dist_tol = 1e-4, 5e-4, 1e-3, 2e-3, 5e-3`. In `summary.json` (kept unchanged for exact verifier compatibility), `collectively_jammed` counts rigid-backbone collective jamming, `unique_rattler_free` gives the primary strict rattler-free counts, and `unique_jammed_1e3` / `lower_bound_ln_omega_over_N` include packings with rattlers.*
 
 ### Key Physical Findings
 
 1. **Hidden commensurate ordered state evading `f_xtal_7` at $N=24$:** The single most frequent packing in all of `N=24` (`188/1024 = 18.36%`, identical across all `188` hits to max distance diff `< 1e-8`) sits at $\varphi_j = 0.665161$ with exact uniform coordination `deg = {8: 24}` ($Z_{\mathrm{nr}} = 8$, $N_{\mathrm{sss}} = 27$), sharp discrete pair-distance shells (`(1.0, 96), (1.0873, 24), (1.2042, 24), (1.3161, 24), ...`), `6` flat `4`-sphere layers along one cubic axis, and $Q_6 = 0.3311$, $Q_4 = 0.0509$ — yet **`f_xtal_7 = 0.000`** under the standard ten Wolde threshold (`S_ij > 0.7`, `>= 7` bonds at `r_c = 1.40`). Threshold-only crystalline filtering misses it completely unless paired with $Q_6$, $Z_{\mathrm{nr}}$, $N_{\mathrm{sss}}$, and $\varphi_j$.
 2. **Commensurability effects on crystallization:** $N = 32 = 4\times 2^3$ is exact cubic FCC-commensurate and hits the exact `2x2x2` FCC crystal (`phi_j = 0.740481, Z = 12, sss = 99, Q6 = 0.5745, Q4 = 0.1909`) `7/512` (`1.37%`) times. $N = 40$ is FCC-incommensurate and produces zero FCC hits (its crystalline band sits at $\varphi_j \approx 0.665\text{–}0.675$, $Q_6 \approx 0.48\text{–}0.50$).
 3. **Polytype resolution at $N=48, \varphi_j = 0.696477$:** `23/384` (`6.0%`) runs share identical $\varphi_j = 0.696477$, $Z_{\mathrm{nr}} = 9$, $N_{\mathrm{sss}} = 75$, $Q_6 = 0.4513$, $Q_4 = 0.0495$, and `f_xtal_7 = 1.000`. Full sorted-distance fingerprinting separates them into **3 distinct stacking polytypes** of sizes `14` (`deg = {8: 6, 9: 36, 10: 6}`), `6` (`deg = {9: 48}`), and `3` (`deg = {9: 48}`), with cross-cluster max distance diffs `0.175–0.337`. Deduplicating only on scalar observables `(\varphi, Z, Q_6, Q_4)` would have erroneously merged them.
-4. **Heavy-tailed basin-volume weighting vs $\Omega_N(\varphi,\varepsilon)$:** Naive compression draws configurations with probability $p_N(i) \propto V_{\mathrm{basin}}(i)$, not uniformly. At $N=24$, `620` distinct states appear once while `1` state captures `18.36%` and `42` repeated states exhibit multiplicities `2..188` — qualitatively consistent with broad basin-volume distributions in monodisperse packings (Hagh, Liu & Nagel, `arXiv:2607.08094`, 2026) and explaining why `N^{-1}\ln \Omega_N^{\mathrm{found}}` decreases from `0.2706` ($N=24$) to `0.1228` ($N=48$) at fixed sample size (finite-sampling ceiling, *not* the thermodynamic entropy!). Obtaining true $s_c(\varphi)$ requires basin-volume-corrected importance sampling as in Xu, Frenkel & Liu (*PRL* 106, 245502, 2011), Asenjo, Paillusson & Frenkel (*PRL* 112, 098002, 2014), and Martiniani et al. (*Nat. Phys.* 13, 848, 2017; note that equal probability holds at the unjamming point, not under arbitrary finite-rate compression).
+4. **Heavy-tailed basin-volume weighting vs $\Omega_N(\varphi,\varepsilon)$:** Naive compression draws configurations with probability $p_N(i) \propto V_{\mathrm{basin}}(i)$, not uniformly. At $N=24$, `620` distinct states appear once while `1` state captures `18.36%` and `42` repeated states exhibit multiplicities `2..188` (including rattlers) — qualitatively consistent with broad basin-volume distributions in monodisperse packings (Hagh, Liu & Nagel, `arXiv:2607.08094`, 2026) and explaining why `N^{-1}\ln \Omega_N^{\mathrm{found}}` decreases from `0.2503` ($N=24$) to `0.1061` ($N=48$) for strict rattler-free packings (and `0.2706` to `0.1228` when packings with rattlers are included) at fixed sample size (finite-sampling ceiling, *not* the thermodynamic entropy!). Obtaining true $s_c(\varphi)$ requires basin-volume-corrected importance sampling as in Xu, Frenkel & Liu (*PRL* 106, 245502, 2011), Asenjo, Paillusson & Frenkel (*PRL* 112, 098002, 2014), and Martiniani et al. (*Nat. Phys.* 13, 848, 2017; note that equal probability holds at the unjamming point, not under arbitrary finite-rate compression).
 
 ### 5.1 Binned Empirical Density of Found States ($\Delta\varphi = 2\varepsilon = 0.01$)
 
@@ -134,7 +136,7 @@ Selected peak and ordered-band bins from `summary.json` (`dos_bins_width_0p01`):
 
 Starting from dilute ideal-gas placement ($\varphi_{\mathrm{start}}=0.20, \mathrm{mc}=0$) vs standard `PC-6774` ($\varphi_{\mathrm{start}}=0.48, \mathrm{mc}=1500$) vs coexistence-region pre-equilibration ($\varphi_{\mathrm{start}}=0.52, \mathrm{mc}=5000$, `128` matched seeds each, all `parent_e = 0`):
 
-| $N$ | Protocol | Jammed | Unique (`1e-3`) | Parent $Q_6$ med. | Parent MSD med. | $\varphi_j$ med. | Final $Q_6$ med. | Ordered |
+| $N$ | Protocol | Backbone jammed | Unique incl. rattlers (`1e-3`) | Parent $Q_6$ med. | Parent MSD med. | $\varphi_j$ med. | Final $Q_6$ med. | Ordered |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
 | 24 | dilute `(0.20, mc=0)` | 128/128 | 102 | 0.1580 | 0.0000 | 0.626842 | 0.2288 | 29 |
 | 24 | standard `(0.48, mc=1500)` | 128/128 | 89 | 0.1748 | 0.3412 | 0.632824 | 0.2422 | 39 |
