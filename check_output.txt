@@ -1,0 +1,16 @@
+VERDICT: PASS
+manifest: 6954996 gz bytes / 19693306 raw bytes across 25 files
+orig_solve_sha256: e3d31828b8fff9238f5150febd5f29c07e785266803416ffdc8cb4bb9fab2346
+orig_archive: 512/512 checked | e<1e-12=408/512 | grad>=1e-10=183/512 | N_nr==0=25/512 | grid_locked_hi=260/512
+orig_audit: 128/128 exact match (max|dphi|=5.00e-12, max_rel|de|=4.59e-11) | trig_timeout=125/128 | fire_e==0=23/128 | fire_e<1e-12=118/128 | fire_nr==0=106/128 | surviving=10/128
+fixed_recompute: 2880/2880 coords verified | 512/512 sorted_distances verified | 32 Gaussian-elimination rank(R) proofs | 32 Q6/Q4 recomputes
+  fixed N=24: conv=128/128 jam=128/128 no_rat=94 iso=76 ord=39 phi_j_med=0.632824 amorph_med=0.629212 z_nr_med=5.8333 | E_sl_med=1.9971 P_sl_med=0.9984
+  fixed N=32: conv=128/128 jam=128/128 no_rat=71 iso=114 ord=32 phi_j_med=0.629470 amorph_med=0.628201 z_nr_med=5.8750 | E_sl_med=1.9957 P_sl_med=1.0025
+  fixed N=40: conv=128/128 jam=128/128 no_rat=70 iso=121 ord=15 phi_j_med=0.622240 amorph_med=0.621357 z_nr_med=5.9000 | E_sl_med=2.0039 P_sl_med=1.0073
+  fixed N=48: conv=128/128 jam=128/128 no_rat=59 iso=110 ord=10 phi_j_med=0.622248 amorph_med=0.621965 z_nr_med=5.9149 | E_sl_med=1.9998 P_sl_med=1.0084
+  deep N=24: total=1024 jam=1024 unique=662 lb_s=0.2706 singletons=620 max_hits=188 (tol={'1e-04': 668, '5e-04': 663, '1e-03': 662, '2e-03': 662, '5e-03': 657})
+  deep N=32: total=512 jam=512 unique=484 lb_s=0.1932 singletons=477 max_hits=10 (tol={'1e-04': 490, '5e-04': 487, '1e-03': 484, '2e-03': 483, '5e-03': 481})
+  deep N=40: total=384 jam=384 unique=382 lb_s=0.1486 singletons=380 max_hits=2 (tol={'1e-04': 382, '5e-04': 382, '1e-03': 382, '2e-03': 382, '5e-03': 382})
+  deep N=48: total=384 jam=384 unique=363 lb_s=0.1228 singletons=359 max_hits=14 (tol={'1e-04': 363, '5e-04': 363, '1e-03': 363, '2e-03': 363, '5e-03': 363})
+  polymorph N=48 phi>0.695: total=23 distinct=3 sizes=[14, 6, 3]
+summary_json_match: EXACT
